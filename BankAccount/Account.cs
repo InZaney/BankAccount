@@ -7,7 +7,7 @@ namespace BankAccount
     /// <summary>
     /// Represents an individual bank account
     /// </summary>
-    public class Account
+    public partial class Account
     {
         /// <summary>
         /// AccountNumbers must start with 4 digits followed by a dash and then 5 characters (A - Z) not case sensitive
@@ -28,7 +28,7 @@ namespace BankAccount
         {
             if (string.IsNullOrWhiteSpace(accountNumber)) return false;
 
-            return System.Text.RegularExpressions.Regex.IsMatch(accountNumber, @"^\d{4}-[A-Za-z]{5}$");
+            return AccountNumberRegex().IsMatch(accountNumber);
         }
 
         /// <summary>
@@ -64,5 +64,8 @@ namespace BankAccount
             Balance -= amount;
             return Balance;
         }
+
+        [System.Text.RegularExpressions.GeneratedRegex(@"^\d{4}-[A-Za-z]{5}$")]
+        private static partial System.Text.RegularExpressions.Regex AccountNumberRegex();
     }
 }
