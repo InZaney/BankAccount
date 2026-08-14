@@ -12,7 +12,24 @@ namespace BankAccount
         /// <summary>
         /// AccountNumbers must start with 4 digits followed by a dash and then 5 characters (A - Z) not case sensitive
         /// </summary>
-        public required string AccountNumber { get; set; }
+        private string _accountNumber = string.Empty;
+        public required string AccountNumber 
+        { 
+            get => _accountNumber;
+            init
+            {
+                if (!IsValidAccountNumber(value))
+                    throw new ArgumentException("Invalid AccountNumber format.", nameof(AccountNumber));
+                _accountNumber = value;
+            }
+        }
+
+        private static bool IsValidAccountNumber(string accountNumber)
+        {
+            if (string.IsNullOrWhiteSpace(accountNumber)) return false;
+
+            return System.Text.RegularExpressions.Regex.IsMatch(accountNumber, @"^\d{4}-[A-Za-z]{5}$");
+        }
 
         /// <summary>
         /// The current balance of the account
@@ -26,7 +43,7 @@ namespace BankAccount
         /// <returns>The updated account balance after the deposit</returns>
         public decimal Deposit (decimal amount)
         {
-            ArgumentOutOfRangeException.ThrowIfNegative(amount);
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
 
             Balance += amount;
             return Balance;
